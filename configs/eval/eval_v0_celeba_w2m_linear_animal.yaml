@@ -1,0 +1,85 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v0"
+  direction: "W2M"
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  - path: "logs/v0/celeba_hq/huber/linear/W2M/1/models/best_train_loss_0100_00014701.tar"
+    model: &unet
+      dim: &dim 64
+      channels: 3
+      dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+      condition: True
+      resnet_block_groups: 4
+  - path: "logs/v0/celeba_hq/huber/linear/W2M/1/models/best_valid_kid_0093_00013672.tar"
+    model: *unet
+  - path: "logs/v0/celeba_hq/huber/linear/W2M/1/models/best_valid_loss_0070_00010291.tar"
+    model: *unet
+  - path: "logs/v0/celeba_hq/huber/linear/W2M/1/models/model_0100_00014701.tar"
+    model: *unet
+
+ddpm:
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+data:
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_faces/"
+    name: "train_loss_0100"
+    files_list: ""
+    ext: "png"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/W2M/train_loss_0100/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_linear_w2m_train_loss_0100_animal_faces"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_faces/"
+    name: "valid_kid_0093"
+    files_list: ""
+    ext: "png"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/W2M/valid_kid_0093/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_linear_w2m_valid_kid_0093_animal_faces"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_faces/"
+    name: "valid_loss_0070"
+    files_list: ""
+    ext: "png"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/W2M/valid_loss_0070/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_linear_w2m_valid_loss_0070_animal_faces"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_faces/"
+    name: "model_0100"
+    files_list: ""
+    ext: "png"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/W2M/model_0100/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_linear_w2m_model_0100_animal_faces"

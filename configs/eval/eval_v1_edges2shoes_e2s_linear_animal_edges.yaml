@@ -1,0 +1,85 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v1"
+  direction: "E2S"
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  - path: "logs/v1/edges2shoes/huber/linear/E2S/1/models/best_train_loss_0099_00038314.tar"
+    model: &unet
+      dim: &dim 64
+      channels: 3
+      dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+      condition: True
+      resnet_block_groups: 4
+  - path: "logs/v1/edges2shoes/huber/linear/E2S/1/models/best_valid_kid_0098_00037927.tar"
+    model: *unet
+  - path: "logs/v1/edges2shoes/huber/linear/E2S/1/models/best_valid_loss_0071_00027478.tar"
+    model: *unet
+  - path: "logs/v1/edges2shoes/huber/linear/E2S/1/models/model_0100_00038701.tar"
+    model: *unet
+
+ddpm:
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+data:
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_sketches/"
+    name: "train_loss_0099"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/E2S/train_loss_0099/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_e2s_train_loss_0099_animal_sketches"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_sketches/"
+    name: "valid_kid_0098"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/E2S/valid_kid_0098/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_e2s_valid_kid_0098_animal_sketches"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_sketches/"
+    name: "valid_loss_0071"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/E2S/valid_loss_0071/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_e2s_valid_loss_0071_animal_sketches"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/animal_sketches/"
+    name: "model_0100"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/E2S/model_0100/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_e2s_model_0100_animal_sketches"

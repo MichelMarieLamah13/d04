@@ -1,0 +1,85 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v1"
+  direction: "M2W"
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  - path: "logs/v1/celeba_hq/huber/linear/M2W/2/models/best_train_loss_0090_00013232.tar"
+    model: &unet
+      dim: &dim 64
+      channels: 3
+      dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+      condition: True
+      resnet_block_groups: 4
+  - path: "logs/v1/celeba_hq/huber/linear/M2W/2/models/best_valid_kid_0094_00013820.tar"
+    model: *unet
+  - path: "logs/v1/celeba_hq/huber/linear/M2W/2/models/best_valid_loss_0072_00010586.tar"
+    model: *unet
+  - path: "logs/v1/celeba_hq/huber/linear/M2W/2/models/model_0100_00014702.tar"
+    model: *unet
+
+ddpm:
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+data:
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/women/"
+    name: "train_loss_0090"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/M2W/train_loss_0090/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_m2w_train_loss_0090_women"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/women/"
+    name: "valid_kid_0094"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/M2W/valid_kid_0094/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_m2w_valid_kid_0094_women"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/women/"
+    name: "valid_loss_0072"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/M2W/valid_loss_0072/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_m2w_valid_loss_0072_women"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/women/"
+    name: "model_0100"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/M2W/model_0100/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_m2w_model_0100_women"

@@ -1,0 +1,85 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v1"
+  direction: "S2E"
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  - path: "logs/v1/edges2shoes/huber/linear/S2E/1/models/best_train_loss_0092_00035605.tar"
+    model: &unet
+      dim: &dim 64
+      channels: 3
+      dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+      condition: True
+      resnet_block_groups: 4
+  - path: "logs/v1/edges2shoes/huber/linear/S2E/1/models/best_valid_kid_0079_00030574.tar"
+    model: *unet
+  - path: "logs/v1/edges2shoes/huber/linear/S2E/1/models/best_valid_loss_0089_00034444.tar"
+    model: *unet
+  - path: "logs/v1/edges2shoes/huber/linear/S2E/1/models/model_0100_00038701.tar"
+    model: *unet
+
+ddpm:
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+data:
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/shoes/"
+    name: "train_loss_0092"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/S2E/train_loss_0092/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_s2e_train_loss_0092_shoes"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/shoes/"
+    name: "valid_kid_0079"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/S2E/valid_kid_0079/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_s2e_valid_kid_0079_shoes"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/shoes/"
+    name: "valid_loss_0089"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/S2E/valid_loss_0089/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_s2e_valid_loss_0089_shoes"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/shoes/"
+    name: "model_0100"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v1/celeba_hq/huber/linear/S2E/model_0100/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v1_linear_s2e_model_0100_shoes"

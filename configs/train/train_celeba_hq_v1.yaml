@@ -1,0 +1,78 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v1"
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  dim: &dim 64
+  channels: 3
+  dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+  condition: True
+  resnet_block_groups: 4
+
+ddpm:
+  timesteps: 500
+  beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+  device: *device
+
+###########################################################
+#                   TRAINING                              #
+###########################################################
+training:
+  number_epochs: 100 # 6000, 3000, 6000
+  print_idx: 10 # print result after <print_idx> batches
+  from_model: "" # finetuning
+  from_last: "" # resuming
+  seed: &seed 42
+  loss_type: "huber" # l1, l2, huber
+
+early_stopping:
+  patience: 100
+  criteria:
+    valid_kid: "min"
+    valid_loss: "min"
+    train_loss: "min"
+
+save_examples:
+  save_idx: 20
+
+
+###########################################################
+#                   OPTIMIZER                             #
+###########################################################
+optimizer:
+  learning_rate: 1.0e-4
+  gamma:  0.999
+  beta1: 0.5
+  beta2: 0.999
+  step: 100
+
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+dataloader:
+  name: "celeba_hq"
+  files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/celeba_hq_cond/"
+  files_list: ""
+  ext: "jpg"
+  direction: "W2M" # M2W, W2M
+  pct: 100
+  batch_size: 128 # 64
+  valid_size: 0.01 # celeb_a (total size: 30000)
+  test_size: 40
+  number_workers: 4
+  image_size: *dim
+  seed: *seed
+
+###########################################################
+#                   LOGS                                  #
+###########################################################
+logs:
+  dir: logs/
