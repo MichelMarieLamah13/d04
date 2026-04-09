@@ -1,0 +1,85 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v0"
+  direction: 0 # To Men = 1, To Women = 0
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  - path: "logs/v0/celeba_hq/huber/linear/cycle/4/models/best_train_loss_0229_00067559.tar"
+    model: &unet
+      dim: &dim 64
+      channels: 3
+      dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+      condition: True
+      resnet_block_groups: 4
+  - path: "logs/v0/celeba_hq/huber/linear/cycle/3/models/best_valid_kid_0161_00047498.tar"
+    model: *unet
+  - path: "logs/v0/celeba_hq/huber/linear/cycle/3/models/best_valid_loss_0122_00035993.tar"
+    model: *unet
+  - path: "logs/v0/celeba_hq/huber/linear/cycle/4/models/model_0230_00067854.tar"
+    model: *unet
+
+ddpm:
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+data:
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "train_loss_0229"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/train_loss_0229/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_train_loss_0229_men_to_women"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "valid_kid_0161"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/valid_kid_0161/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_valid_kid_0161_men_to_women"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "valid_loss_0122"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/valid_loss_0122/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_valid_loss_0122_men_to_women"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "model_0230"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/model_0230/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_model_0230_men_to_women"

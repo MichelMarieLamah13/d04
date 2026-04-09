@@ -29,3 +29,21 @@ class EvalDataset(Dataset):
             img = self.transforms(img)
 
         return img
+
+class EvalDatasetCycle(Dataset):
+    def __init__(self, data, direction, nb=None, transforms=None):
+        self.data = data[:nb] if exists(nb) else data
+        self.transforms = transforms
+        self.direction = direction
+
+    def __len__(self):
+        return len(self.data)
+
+    def __getitem__(self, idx):
+        path = self.data[idx]
+        img = Image.open(path).convert("RGB")
+
+        if exists(self.transforms):
+            img = self.transforms(img)
+
+        return img, self.direction

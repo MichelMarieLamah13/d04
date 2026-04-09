@@ -3,3 +3,4 @@ samples/
 runs/
 debug/
 wandb/
+.idea/

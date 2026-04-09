@@ -1,0 +1,85 @@
+###########################################################
+#                   MODEL                                 #
+###########################################################
+model:
+  name: "v0"
+  direction: 0 # To Shoes = 1, To Edges = 0
+  device: &device "cuda"
+
+
+###########################################################
+#                   MODEL                                 #
+###########################################################
+unet:
+  - path: "logs/v0/edges2shoes/huber/linear/cycle/1/models/best_train_loss_0097_00075467.tar"
+    model: &unet
+      dim: &dim 64
+      channels: 3
+      dim_mults: [1, 2, 4, 8] # [1, 2, 4, 8]
+      condition: True
+      resnet_block_groups: 4
+  - path: "logs/v0/edges2shoes/huber/linear/cycle/1/models/best_valid_kid_0069_00053683.tar"
+    model: *unet
+  - path: "logs/v0/edges2shoes/huber/linear/cycle/1/models/best_valid_loss_0063_00049015.tar"
+    model: *unet
+  - path: "logs/v0/edges2shoes/huber/linear/cycle/1/models/model_0100_00077801.tar"
+    model: *unet
+
+ddpm:
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+  - timesteps: 500
+    beta_scheduler: "linear" # linear, quadratic, sigmoid, cosine
+    device: *device
+
+###########################################################
+#                   DATALOADER                            #
+###########################################################
+data:
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "train_loss_0097"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/train_loss_0097/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_train_loss_0097_men_to_edges"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "valid_kid_0069"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/valid_kid_0069/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_valid_kid_0069_men_to_edges"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "valid_kid_0063"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/valid_kid_0063/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_valid_kid_0063_men_to_edges"
+  - files_folder: "C:/Users/lamm3254/Documents/PHD/GEI898/datasets/d04_eval/men/"
+    name: "model_0100"
+    files_list: ""
+    ext: "jpg"
+    output_folder: "samples/test/v0/celeba_hq/huber/linear/cycle_celebahq/model_0100/"
+    image_size: *dim
+    nb_images: 5
+    cell_size: 3
+    to_generate: 5
+    prefix: "v0_cycle_linear_model_0100_men_to_edges"
